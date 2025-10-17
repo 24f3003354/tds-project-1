@@ -102,6 +102,7 @@ def process_request(data):
 
 
     # Step 6: Handle GitHub Pages enablement or reuse existing
+    repo_url = f"https://github.com/{USERNAME}/{task_id}"
     if data["round"] == 1:
         pages_ok = enable_github_pages(task_id)
         pages_url = f"https://{USERNAME}.github.io/{task_id}/" if pages_ok else None
@@ -120,7 +121,7 @@ def process_request(data):
         "task": data["task"],
         "round": round_num,
         "nonce": data["nonce"],
-        "repo_url": repo.html_url,
+        "repo_url": repo_url,
         "commit_sha": commit_sha,
         "pages_url": pages_url
     }
